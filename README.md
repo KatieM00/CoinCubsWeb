@@ -1,236 +1,159 @@
-# CoinCubs - Financial Literacy for Primary Schools
+# CoinCubs
 
-> **Hackathon Submission** - Teaching children financial literacy through gamified classroom management
+**Teaching real-world financial literacy through a classroom economy.**
 
----
-
-## For Hackathon Judges - Quick Start
-
-> **Note:** Sign-in is currently bypassed so the app is easy to demo. Set `VITE_REQUIRE_AUTH=true` to re-enable Google sign-in.
-
-### Option 1: Demo Mode (Recommended)
-
-**No setup required - instant access to all features with realistic demo data!**
-
-1. Visit the deployed application
-2. Click the **"Try Demo"** dropdown button in the top right corner
-3. Select:
-   - **"Demo as Teacher"** - Experience the full teacher dashboard
-   - **"Demo as Parent"** - Explore the parent portal
-
-### Option 2: Sign In with Google
-
-1. Click **"Sign in with Google"**
-2. Authenticate with your Google account
-3. Select your role (Teacher or Parent)
-4. Teachers: Create a class and add students
-5. Parents: Link to a class using a class code
+CoinCubs is a classroom tool for UK primary schools. Pupils earn CubCoins for positive behaviour, contribute to a shared class fund, and spend on rewards, learning about earning, saving, spending and tax along the way. Parents get their own portal to follow their child's progress.
 
 ---
 
-## What to Test - Teacher Demo
+## Getting Started
 
-### 1. Award CubCoins (Main Feature)
-**Navigate to: Award page (default)**
+Sign-in is currently bypassed so the app is easy to explore. Opening the app shows a simple chooser:
 
-- Select a student from dropdown (e.g., "Emma Johnson")
-- Choose a reason: "Great work", "Helped classmate", etc.
-- Pick an amount: 5, 10, 15, 20, or 25 CC
-- Click **"Submit"**
-- **Notice the 70/30 split**: 70% to class fund, 30% to student's personal balance
-- This teaches community contribution!
+- **Teacher** – the full teacher dashboard
+- **Parent** – the parent portal
 
-### 2. Whole Class Awards
-- Click **"Whole Class"** button instead of selecting a student
-- 100% goes to class fund
-- Great for collective achievements
+Both views run on realistic in-memory demo data, so no setup is needed. Data resets when the page is refreshed. Use **Exit Demo** in the header to return to the chooser and switch role.
 
-### 3. Class Bank (Transaction History)
-**Navigate to: Class Bank**
+### Turning sign-in back on
 
-- View complete transaction history
-- Filter by: All Time, This Week, This Month
-- Sort: Newest First or Oldest First
-- See income (green +) and expenses (red -)
-- Track running balance
+Google sign-in (via Supabase Auth) is still in the codebase. To require it, set this environment variable and redeploy:
 
-### 4. Shop System with VAT
-**From Class Bank: Click "Open Shop"**
+```
+VITE_REQUIRE_AUTH=true
+```
 
-- **Step 1**: Choose purchaser
-  - "Whole Class" - for class rewards (pizza party, movie afternoon)
-  - Individual student - for personal privileges (line leader, homework pass)
-- **Step 2**: Browse and add items to basket
-- **Step 3**: Review with **20% VAT calculation** (teaches taxation!)
-- **Step 4**: Confirm purchase
+You will also need `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (see `.env.example`). Once enabled, users sign in with Google and choose a role. Teachers create a class and add students; parents link to a class using a class code.
 
-### 5. Student Management
-**Navigate to: Settings > Student Management**
+---
 
-- Add students manually or CSV import
-- View each student's:
-  - Personal balance
-  - Total class contribution
-- Click **"Enter Bank"** - see individual transaction history
+## Features
 
-### 6. Class Display
-**Navigate to: Class Display**
+### For teachers
 
-- Designed for classroom projection
-- Shows class fund balance and goals
+**Award CubCoins**
+- Choose a student and a reason (for example "Great work" or "Helped classmate")
+- Pick an amount: 5, 10, 15, 20 or 25 CC
+- Individual awards are split **70/30**: 70% to the class fund and 30% to the student's personal balance, which teaches community contribution
+- **Whole Class** awards send 100% to the class fund
 
-### 7. Lessons & Curriculum
-**Navigate to: Lessons**
+**Class Bank**
+- Full transaction history, filterable by All Time, This Week or This Month
+- Newest or oldest first, with income and expenses clearly marked
+- Running balance
 
-- 12-week financial literacy programme
-- Monday and Friday lessons each week
-- Teacher scripts and discussion questions
+**Shop with VAT**
+- Open from the Class Bank
+- Choose a purchaser: the whole class (pizza party, movie afternoon) or an individual student (line leader, homework pass)
+- Add items to a basket, review with a **20% VAT** calculation, then confirm
+
+**Student management** (Settings)
+- Add students manually or by CSV import
+- See each student's personal balance and total class contribution
+- Enter a student's bank to see their individual transactions
+
+**Class Display**
+- A view designed for classroom projection, showing the class fund balance and goals
+
+**Lessons and curriculum**
+- A 12-week financial literacy programme with Monday and Friday lessons
+- Teacher scripts, discussion questions and lesson notes
 - Mark lessons as complete
 
----
+### For parents
 
-## What to Test - Parent Demo
-
-### 1. Learning Progress Tab
-- View your child's positive contributions
-- See curriculum progress
-- Track class achievements
-
-### 2. Payments Tab
-- View upcoming school expenses
-- See payment history
-- Secure payment setup (coming soon)
-
-### 3. Forms Tab
-- Review pending permission slips
-- Click **"Review & Sign"** to see digital signature capture
-- View completed forms
-
-### 4. Profile Tab
-- Update contact information
-- Add additional children with class codes
-- Manage notification preferences
+- **Learning Progress** – your child's positive contributions, curriculum progress and class achievements
+- **Payments** – upcoming school expenses and payment history (secure payment setup coming soon)
+- **Forms** – review permission slips and sign them digitally
+- **Profile** – update contact details, add further children with class codes, and manage notification preferences
 
 ---
 
 ## Educational Value
 
-### Financial Literacy Concepts
+CoinCubs introduces seven core ideas:
 
-1. **Earning** - Positive behaviours earn CubCoins
-2. **Saving** - Accumulate for bigger rewards
-3. **Spending** - Make purchasing decisions
-4. **Taxation** - 20% VAT teaches tax concepts
-5. **Community Contribution** - 70/30 split = collective benefit
-6. **Budgeting** - Track balances and plan purchases
-7. **Goal Setting** - Class works towards shared goals
-
-### Why This Matters
-
-UK research shows financial literacy education in primary schools significantly improves:
-- Decision-making skills
-- Understanding of money management
-- Collaborative problem-solving
-- Delayed gratification
+1. **Earning** – positive behaviours earn CubCoins
+2. **Saving** – accumulate for bigger rewards
+3. **Spending** – make purchasing decisions
+4. **Taxation** – 20% VAT introduces tax concepts
+5. **Community contribution** – the 70/30 split shows collective benefit
+6. **Budgeting** – track balances and plan purchases
+7. **Goal setting** – the class works towards shared goals
 
 ---
 
-## Technical Architecture
+## Technical Overview
 
-### Tech Stack
+### Tech stack
 
-**Frontend Framework**
-- **React 18** with TypeScript for type safety
-- **Vite** for fast builds and hot module replacement
-- **TanStack Router** for type-safe routing
-- **TanStack Query (React Query)** for server state management
+**Frontend**
+- React 18 with TypeScript
+- Vite for builds and the dev server
+- TanStack Router for routing
+- TanStack Query for server state
 
-**UI & Styling**
-- **Tailwind CSS** for utility-first styling
-- **Radix UI** primitives via shadcn/ui components
-- **Custom SVG icons** and emoji (no lucide-react dependency for bundle reliability)
-- **Sonner** for toast notifications
+**UI and styling**
+- Tailwind CSS
+- Radix UI primitives via shadcn/ui components
+- Custom SVG icons and emoji (no lucide-react dependency)
+- Sonner for toast notifications
 
-**Backend & Authentication**
-- **Supabase** (PostgreSQL) for database
-- **Supabase Auth** with Google OAuth
-- **Row Level Security (RLS)** policies for data protection
+**Backend and authentication**
+- Supabase (PostgreSQL) for the database
+- Supabase Auth with Google OAuth
+- Row Level Security (RLS) policies for data protection
 
-**Build & Deployment**
-- **Vite** production builds with code splitting
-- **Netlify** deployment with environment variables
-- **TypeScript** strict mode for reliability
+**Build and deployment**
+- Netlify, with environment variables set in the Netlify dashboard
+- Vite production builds with manual vendor chunks (`vendor-react`, `vendor-router`, `vendor-query`, `vendor-ui`)
+- Minification is currently disabled to avoid temporal dead zone (TDZ) initialisation errors
 
-### Architecture Decisions
+### Key decisions
 
-**Why TanStack Router?**
-- Type-safe routing with full TypeScript support
-- File-based route generation
-- Built-in data loading patterns
-- Better than React Router for complex apps
+- **TanStack Router** – type-safe routing with full TypeScript support
+- **TanStack Query** – caching, background refetching, optimistic updates and query invalidation without the boilerplate of a global store
+- **Supabase** – PostgreSQL, built-in Google OAuth, Row Level Security and auto-generated REST APIs
+- **No lucide-react** – direct SVG and emoji icons avoid bundle initialisation issues and reduce bundle size
 
-**Why TanStack Query?**
-- Automatic caching and background refetching
-- Optimistic updates for responsive UI
-- Query invalidation for data consistency
-- Reduces boilerplate compared to Redux
+### Security
 
-**Why Supabase?**
-- PostgreSQL with real-time subscriptions
-- Built-in authentication (Google OAuth)
-- Row Level Security for data protection
-- Auto-generated REST APIs
-- Free tier suitable for hackathon
+- Row Level Security enforces access control in the database
+- Google OAuth means the app never handles passwords
+- Secrets are kept in environment variables, never in source code
+- Demo mode uses fictional data only, so no real pupil data is exposed
 
-**Why No lucide-react?**
-- Eliminated dependency to prevent bundle initialization issues
-- Direct SVG and emoji icons for reliability
-- Reduced bundle size
-- No tree-shaking concerns
+### Design principles
 
-### Security Features
-- **Row Level Security** - Database-level access control
-- **Google OAuth** - No password management needed
-- **Environment Variables** - Secrets never in source code
-- **GDPR Compliance** - Data protection by design
-- **Demo Mode** - No real student data exposed
-
-### Performance Optimizations
-- Code splitting with manual chunks (vendor-react, vendor-router, vendor-query, vendor-ui)
-- Disabled minification to prevent TDZ (Temporal Dead Zone) issues
-- Pre-bundled dependencies for faster startup
-- Lazy loading for non-critical components
-- Efficient re-rendering with React Query caching
-
-### Design Principles
-- **Mobile-first** responsive design
-- **44px minimum** touch targets for accessibility
-- **WCAG AAA** compliance goals
-- **British English** throughout (UK primary school focus)
-- **No external icon dependencies** for bundle reliability
-- **Progressive enhancement** - works without JavaScript where possible
+- Mobile-first, responsive layouts
+- 44px minimum touch targets
+- British English throughout, with a UK primary school focus
 
 ---
 
 ## Repository Structure
 
 ```
-CoincubsWeb/
+CoinCubsWeb/
 ├── frontend/
-│   ├── src/
-│   │   ├── components/      # UI components
-│   │   ├── contexts/        # React contexts (Demo, Auth)
-│   │   ├── hooks/           # Custom hooks
-│   │   ├── pages/
-│   │   │   ├── QuickAwardPage.tsx    # Teacher dashboard
-│   │   │   ├── ClassBankPage.tsx     # Transactions
-│   │   │   ├── SettingsPage.tsx      # Management
-│   │   │   ├── LessonsPage.tsx       # Curriculum
-│   │   │   └── ParentPortalPage.tsx  # Parent view
-│   │   ├── data/            # Curriculum content
-│   │   └── types/           # TypeScript definitions
-│   └── dist/                # Production build
-└── README.md
+│   └── src/
+│       ├── components/      # UI components
+│       ├── contexts/        # React contexts (demo mode and demo data)
+│       ├── hooks/           # Custom hooks (auth, queries)
+│       ├── lib/             # Supabase client, auth config, utilities
+│       ├── data/            # Curriculum content
+│       ├── types/           # TypeScript definitions
+│       └── pages/
+│           ├── DemoRoleChooser.tsx   # Teacher / Parent chooser
+│           ├── LoginScreen.tsx       # Google sign-in (when enabled)
+│           ├── QuickAwardPage.tsx    # Teacher dashboard
+│           ├── ClassBankPage.tsx     # Transactions and shop
+│           ├── ClassDisplayPage.tsx  # Classroom projection view
+│           ├── SettingsPage.tsx      # Student management
+│           ├── LessonsPage.tsx       # Curriculum
+│           └── ParentPortalPage.tsx  # Parent view
+├── netlify.toml
+└── .env.example
 ```
 
 ---
@@ -238,17 +161,19 @@ CoincubsWeb/
 ## Local Development
 
 ```bash
-git clone https://github.com/yourusername/CoincubsWeb.git
-cd CoincubsWeb/frontend
+git clone https://github.com/KatieM00/CoinCubsWeb.git
+cd CoinCubsWeb/frontend
 
 npm install
-npm run dev     # Start dev server
-npm run build   # Production build
+npm run dev     # Start the dev server
+npm run build   # Type-check and build for production
 ```
+
+To work with real data and sign-in, copy `.env.example` to `frontend/.env` and fill in your Supabase details.
 
 ---
 
-## Future Roadmap
+## Roadmap
 
 - Real-time transaction persistence
 - Banking system with interest
@@ -260,12 +185,6 @@ npm run build   # Production build
 
 ---
 
-## The Team
+**CoinCubs – Growing Financial Literacy Together**
 
-Built with dedication for educators and young learners, making financial education accessible and engaging.
-
----
-
-**CoinCubs - Growing Financial Literacy Together**
-
-*"Teaching children to earn, save, and spend wisely - one CubCoin at a time"*
+*Teaching children to earn, save and spend wisely, one CubCoin at a time.*

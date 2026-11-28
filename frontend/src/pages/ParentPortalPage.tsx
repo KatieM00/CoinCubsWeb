@@ -1036,7 +1036,7 @@ export default function ParentPortalPage() {
                   <div className="flex-1">
                     <h3 className="text-lg font-semibold text-[#3E2723] mb-1">HSBC UK – Financial Education for Children</h3>
                     <p className="text-[#5D4037] text-sm mb-3">
-                      Free worksheets, lesson activities, videos, and parent guides covering wants vs needs, saving, planning, and money basics for ages 3–7+.
+                      Free worksheets, lesson activities, videos, and parent guides covering wants vs needs, saving, planning, and money basics for children of different ages.
                     </p>
                     <a
                       href="https://www.hsbc.co.uk/financial-education/teach-kids-about-money/"

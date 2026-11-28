@@ -7,6 +7,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 // lucide-react removed
 import { toast } from 'sonner';
+import { useNavigate } from '@tanstack/react-router';
 import { CurriculumModule, LessonCompletion } from '../types';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -27,6 +28,7 @@ export default function LessonsPage() {
   const { data: curriculumModules, isLoading: modulesLoading } = useGetCurriculumModules();
   const { data: currentWeek, isLoading: weekLoading } = useGetCurrentWeek();
   const { data: lessonCompletions = [] } = useGetLessonCompletions();
+  const navigate = useNavigate();
   const initCurriculum = useInitializeCurriculum();
   const startMonday = useStartMondayLesson();
   const startFriday = useStartFridayLesson();
@@ -43,7 +45,9 @@ export default function LessonsPage() {
   const handleStartMondayLesson = async (weekNumber: bigint) => {
     try {
       await startMonday.mutateAsync(weekNumber);
-      toast.success('Monday lesson started on Class Display!');
+      toast.success('Monday lesson started');
+      // Lesson content lives in this browser tab, so take the teacher straight to the Class Display
+      navigate({ to: '/class-display' });
     } catch (error) {
       toast.error('Failed to start lesson');
       console.error(error);
@@ -53,7 +57,8 @@ export default function LessonsPage() {
   const handleStartFridayLesson = async (weekNumber: bigint) => {
     try {
       await startFriday.mutateAsync(weekNumber);
-      toast.success('Friday lesson started on Class Display!');
+      toast.success('Friday lesson started');
+      navigate({ to: '/class-display' });
     } catch (error) {
       toast.error('Failed to start lesson');
       console.error(error);

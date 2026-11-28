@@ -9,6 +9,8 @@ import Header from './components/Header';
 import ParentHeader from './components/ParentHeader';
 import Footer from './components/Footer';
 import LoginScreen from './pages/LoginScreen';
+import DemoRoleChooser from './pages/DemoRoleChooser';
+import { AUTH_REQUIRED } from './lib/authConfig';
 import RoleSwitcher from './components/RoleSwitcher';
 import QuickAwardPage from './pages/QuickAwardPage';
 import ClassDisplayPage from './pages/ClassDisplayPage';
@@ -257,6 +259,16 @@ function AppContent() {
     return (
       <>
         <RouterProvider router={router} />
+        <Toaster />
+      </>
+    );
+  }
+
+  // Sign-in bypassed: let the visitor pick Teacher or Parent and go straight in
+  if (!AUTH_REQUIRED) {
+    return (
+      <>
+        <DemoRoleChooser />
         <Toaster />
       </>
     );

@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, createContext, useContext, ReactNode } fr
 import { supabase, UserProfile } from '@/lib/supabase'
 import type { User } from '@supabase/supabase-js'
 import { useDemo } from '@/contexts/DemoContext'
+import { AUTH_REQUIRED } from '@/lib/authConfig'
 
 interface UseAuthReturn {
   user: User | null
@@ -72,6 +73,12 @@ function useAuthLogic(): UseAuthReturn {
         aud: 'authenticated',
         created_at: new Date().toISOString(),
       } as User)
+      return
+    }
+
+    // Sign-in bypassed: don't touch Supabase auth at all
+    if (!AUTH_REQUIRED) {
+      setIsLoading(false)
       return
     }
 

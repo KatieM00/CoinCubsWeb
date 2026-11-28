@@ -6,6 +6,8 @@
 
 ## For Hackathon Judges - Quick Start
 
+> **Note:** Sign-in is currently bypassed so the app is easy to demo. Set `VITE_REQUIRE_AUTH=true` to re-enable Google sign-in.
+
 ### Option 1: Demo Mode (Recommended)
 
 **No setup required - instant access to all features with realistic demo data!**

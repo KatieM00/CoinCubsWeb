@@ -8,7 +8,7 @@ CoinCubs is a classroom tool for UK primary schools. Pupils earn CubCoins for po
 
 ## Getting Started
 
-Sign-in is currently bypassed so the app is easy to explore. Opening the app shows a simple chooser, with a short "What is CoinCubs?" explainer alongside it (also available inside the app via the **About** button):
+Sign-in is currently bypassed so the app is easy to explore. Opening the app shows a single landing page: choose a view at the top, then scroll for what CoinCubs is, the problem it solves and how the 70/30 split works. (The same explainer is available inside the app via the **About** button.)
 
 - **Teacher** – the full teacher dashboard
 - **Parent** – the parent portal
@@ -145,7 +145,7 @@ CoinCubsWeb/
 │       ├── data/            # Curriculum content
 │       ├── types/           # TypeScript definitions
 │       └── pages/
-│           ├── DemoRoleChooser.tsx   # Teacher / Parent chooser
+│           ├── DemoRoleChooser.tsx   # Landing page with Teacher / Parent chooser
 │           ├── LoginScreen.tsx       # Google sign-in (when enabled)
 │           ├── QuickAwardPage.tsx    # Teacher dashboard
 │           ├── ClassBankPage.tsx     # Transactions and shop

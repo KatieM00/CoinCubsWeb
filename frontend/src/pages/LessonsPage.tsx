@@ -549,6 +549,7 @@ function LessonCard({
   const [selectedDay, setSelectedDay] = useState<'monday' | 'friday' | null>(null);
   const [editedNotes, setEditedNotes] = useState('');
   const [showLessonPlan, setShowLessonPlan] = useState<'monday' | 'friday' | null>(null);
+  const [activeDay, setActiveDay] = useState<'monday' | 'friday'>('monday');
 
   const handleViewNotes = (dayType: 'monday' | 'friday') => {
     const completion = dayType === 'monday' ? mondayCompletion : fridayCompletion;
@@ -664,196 +665,75 @@ function LessonCard({
           </ul>
         </div>
 
-        {/* Expandable Full Lesson Details */}
-        <Collapsible open={isExpanded} onOpenChange={setIsExpanded}>
-          <CollapsibleTrigger asChild>
-            <Button 
-              variant="outline" 
-              className="w-full justify-between h-11 md:h-12 text-sm md:text-base font-semibold bg-gray-50 hover:bg-gray-100 border-gray-300"
-            >
-              <span>View Full Lesson Details</span>
-              {isExpanded ? <span>⬆️</span> : <span>⬇️</span>}
-            </Button>
-          </CollapsibleTrigger>
-          <CollapsibleContent className="mt-3 space-y-3">
-            {/* Monday Lesson Details */}
-            <div className="p-4 bg-[#FFF8E7] rounded-lg border border-[#E8C391] space-y-3">
-              <div className="flex items-center justify-between">
-                <h4 className="font-bold text-[#3E2723] flex items-center gap-2">
-                  <span className="text-lg">📘</span>
-                  {module.mondayLesson.title}
-                </h4>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="gap-1 text-xs bg-white"
-                  onClick={() => setShowLessonPlan('monday')}
-                >
-                  📄 View Lesson Plan
-                </Button>
+        {/* Day switch + actions */}
+        {(() => {
+          const lesson = activeDay === 'monday' ? module.mondayLesson : module.fridayLesson;
+          const completion = activeDay === 'monday' ? mondayCompletion : fridayCompletion;
+          const pending = activeDay === 'monday' ? startMondayPending : startFridayPending;
+          const onStart = activeDay === 'monday' ? onStartMonday : onStartFriday;
+          return (
+            <div className="space-y-3 pt-1">
+              {/* Monday / Friday switch */}
+              <div className="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#F3EAD8] border border-[#E8C391]" role="tablist" aria-label="Choose lesson day">
+                {(['monday', 'friday'] as const).map((day) => {
+                  const done = day === 'monday' ? mondayCompletion : fridayCompletion;
+                  const selected = activeDay === day;
+                  return (
+                    <button
+                      key={day}
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => setActiveDay(day)}
+                      className={`h-9 rounded-full text-sm font-semibold transition-colors ${
+                        selected ? 'bg-white text-[#3E2723] shadow-sm' : 'text-[#8D6E63] hover:text-[#3E2723]'
+                      }`}
+                    >
+                      {day === 'monday' ? 'Monday' : 'Friday'}{done ? ' ✅' : ''}
+                    </button>
+                  );
+                })}
               </div>
-              <div>
-                <p className="text-sm font-semibold text-[#5D4037] mb-1">Teacher Script:</p>
-                <p className="text-sm text-gray-700 italic">{module.mondayLesson.teacherScript}</p>
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-[#5D4037] mb-1">Discussion Questions:</p>
-                <ul className="list-disc list-inside space-y-1 text-sm text-gray-700">
-                  {module.mondayLesson.discussionQuestions.map((q, idx) => (
-                    <li key={idx}>{q}</li>
-                  ))}
-                </ul>
-              </div>
-              {module.mondayLesson.activities.length > 0 && (
-                <div>
-                  <p className="text-sm font-semibold text-[#5D4037] mb-1">Activities:</p>
-                  {module.mondayLesson.activities.map((activity, idx) => (
-                    <div key={idx} className="mb-2 p-2 bg-white rounded border border-[#E8C391]/50">
-                      <p className="text-sm font-medium text-[#3E2723]">{activity.name}</p>
-                      <p className="text-xs text-gray-600">{activity.description}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
 
-            {/* Friday Lesson Details */}
-            <div className="p-4 bg-orange-50 rounded-lg border border-orange-200 space-y-3">
-              <div className="flex items-center justify-between">
-                <h4 className="font-bold text-orange-900 flex items-center gap-2">
-                  <span className="text-lg">🎉</span>
-                  {module.fridayLesson.title}
-                </h4>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="gap-1 text-xs bg-white"
-                  onClick={() => setShowLessonPlan('friday')}
-                >
-                  📄 View Lesson Plan
-                </Button>
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-orange-800 mb-1">Teacher Script:</p>
-                <p className="text-sm text-gray-700 italic">{module.fridayLesson.teacherScript}</p>
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-orange-800 mb-1">Discussion Questions:</p>
-                <ul className="list-disc list-inside space-y-1 text-sm text-gray-700">
-                  {module.fridayLesson.discussionQuestions.map((q, idx) => (
-                    <li key={idx}>{q}</li>
-                  ))}
-                </ul>
-              </div>
-              {module.fridayLesson.activities.length > 0 && (
-                <div>
-                  <p className="text-sm font-semibold text-orange-800 mb-1">Activities:</p>
-                  {module.fridayLesson.activities.map((activity, idx) => (
-                    <div key={idx} className="mb-2 p-2 bg-white rounded border border-orange-100">
-                      <p className="text-sm font-medium text-orange-900">{activity.name}</p>
-                      <p className="text-xs text-gray-600">{activity.description}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </CollapsibleContent>
-        </Collapsible>
-
-        {/* Action Buttons */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-          <div className="space-y-2">
-            <div className="relative">
-              <Button
-                size="lg"
-                className="h-11 md:h-14 text-sm md:text-base font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-md w-full"
-                onClick={() => onStartMonday(module.weekNumber)}
-                disabled={startMondayPending}
-              >
-                ▶️
-                {startMondayPending ? 'Starting...' : 'START MONDAY LESSON'}
-              </Button>
-              {mondayCompletion && (
-                <div className="absolute -top-2 -right-2 bg-green-500 text-white rounded-full p-1 shadow-lg">
-                  ✅
-                </div>
-              )}
-            </div>
-            {mondayCompletion && (
-              <div className="flex gap-2">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="flex-1 text-xs"
-                  onClick={() => handleViewNotes('monday')}
-                >
-                  👁️
-                  View Notes
-                </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="flex-1 text-xs"
-                  onClick={() => handleExportLesson('monday')}
-                >
-                  📥
-                  Export
-                </Button>
-              </div>
-            )}
-            {mondayCompletion?.notes && (
-              <p className="text-xs text-gray-600 italic truncate" title={mondayCompletion.notes}>
-                Note: {mondayCompletion.notes}
+              <p className="text-sm font-medium text-[#5D4037] leading-snug min-h-[2.5rem]">
+                {lesson.title}
               </p>
-            )}
-          </div>
 
-          <div className="space-y-2">
-            <div className="relative">
-              <Button
-                size="lg"
-                className="h-11 md:h-14 text-sm md:text-base font-bold bg-[#DDB76F] hover:bg-[#E8C391] text-[#3E2723] shadow-md w-full"
-                onClick={() => onStartFriday(module.weekNumber)}
-                disabled={startFridayPending}
-              >
-                ▶️
-                {startFridayPending ? 'Starting...' : 'START FRIDAY LESSON'}
-              </Button>
-              {fridayCompletion && (
-                <div className="absolute -top-2 -right-2 bg-green-500 text-white rounded-full p-1 shadow-lg">
-                  ✅
-                </div>
-              )}
-            </div>
-            {fridayCompletion && (
-              <div className="flex gap-2">
+              {/* Equal-size actions: plan first, present second */}
+              <div className="grid grid-cols-2 gap-3">
                 <Button
-                  size="sm"
-                  variant="outline"
-                  className="flex-1 text-xs"
-                  onClick={() => handleViewNotes('friday')}
+                  className="h-11 gap-2 font-semibold bg-[#DDB76F] hover:bg-[#E8C391] text-[#3E2723] shadow-sm"
+                  onClick={() => setShowLessonPlan(activeDay)}
                 >
-                  👁️
-                  View Notes
+                  📄 View lesson plan
                 </Button>
                 <Button
-                  size="sm"
                   variant="outline"
-                  className="flex-1 text-xs"
-                  onClick={() => handleExportLesson('friday')}
+                  className="h-11 gap-2 font-semibold border-2 border-orange-500 text-orange-700 hover:bg-orange-50 bg-white"
+                  onClick={() => onStart(module.weekNumber)}
+                  disabled={pending}
                 >
-                  📥
-                  Export
+                  ▶️ {pending ? 'Starting...' : 'Present lesson'}
                 </Button>
               </div>
-            )}
-            {fridayCompletion?.notes && (
-              <p className="text-xs text-gray-600 italic truncate" title={fridayCompletion.notes}>
-                Note: {fridayCompletion.notes}
-              </p>
-            )}
-          </div>
-        </div>
+
+              {completion && (
+                <div className="flex gap-2">
+                  <Button size="sm" variant="outline" className="flex-1 text-xs" onClick={() => handleViewNotes(activeDay)}>
+                    👁️ View Notes
+                  </Button>
+                  <Button size="sm" variant="outline" className="flex-1 text-xs" onClick={() => handleExportLesson(activeDay)}>
+                    📥 Export
+                  </Button>
+                </div>
+              )}
+              {completion?.notes && (
+                <p className="text-xs text-gray-600 italic truncate" title={completion.notes}>
+                  Note: {completion.notes}
+                </p>
+              )}
+            </div>
+          );
+        })()}
       </CardContent>
 
       {/* Notes Dialog */}

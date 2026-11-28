@@ -20,7 +20,6 @@ export type Lesson = {
   discussionQuestions: string[]
   activities: LessonActivity[]
   // Extended fields for printable lesson plans
-  grade?: string
   subject?: string
   lessonFocus?: string
   materials?: string[]

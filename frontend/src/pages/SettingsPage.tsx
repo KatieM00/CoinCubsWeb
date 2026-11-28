@@ -1480,7 +1480,7 @@ export default function SettingsPage({ profile }: SettingsPageProps) {
                 id="className"
                 value={editClassName}
                 onChange={(e) => setEditClassName(e.target.value)}
-                placeholder="e.g., Mrs. Smith's 3rd Grade"
+                placeholder="e.g., Mrs. Smith's Class"
               />
             </div>
             <div className="space-y-2">

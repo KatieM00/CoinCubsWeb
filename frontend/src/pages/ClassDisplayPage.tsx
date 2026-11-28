@@ -1210,13 +1210,6 @@ export default function ClassDisplayPage() {
           )}
         </CardContent>
       </Card>
-
-      {/* Mascot - Bottom Right Corner */}
-      <div className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-10">
-        <div className="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center shadow-2xl border-4 border-white">
-          <span className="text-5xl md:text-6xl lg:text-7xl">🐻</span>
-        </div>
-      </div>
     </div>
   );
 }

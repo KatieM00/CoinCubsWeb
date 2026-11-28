@@ -429,7 +429,7 @@ export default function RoleSelection() {
               <Label htmlFor="className">Class Name *</Label>
               <Input
                 id="className"
-                placeholder="e.g., Mrs. Smith's 3rd Grade"
+                placeholder="e.g., Mrs. Smith's Class"
                 value={className}
                 onChange={(e) => setClassName(e.target.value)}
               />

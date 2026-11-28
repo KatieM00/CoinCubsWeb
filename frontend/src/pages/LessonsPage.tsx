@@ -404,7 +404,7 @@ function PrintableLessonPlan({
             body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; color: #333; line-height: 1.6; }
             .lesson-header { text-align: center; border-bottom: 3px solid #7C3AED; padding-bottom: 20px; margin-bottom: 20px; }
             .lesson-header h1 { font-size: 28px; font-weight: bold; margin: 0 0 10px 0; color: #7C3AED; }
-            .top-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+            .top-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
             .second-row { display: grid; grid-template-columns: 2fr 1fr; gap: 15px; margin-bottom: 20px; }
             .field { background: #f5f5f5; padding: 10px; border-radius: 6px; border: 1px solid #ddd; }
             .field-label { font-weight: bold; font-size: 12px; color: #666; text-transform: uppercase; margin-bottom: 4px; }
@@ -425,7 +425,6 @@ function PrintableLessonPlan({
             <div style="font-size: 14px; color: #666;">Week ${module.weekNumber} - ${dayType.charAt(0).toUpperCase() + dayType.slice(1)} Lesson</div>
           </div>
           <div class="top-row">
-            <div class="field"><div class="field-label">Grade</div><div class="field-value">${lesson.grade || 'Year 3-6 (Ages 7-12)'}</div></div>
             <div class="field"><div class="field-label">Subject</div><div class="field-value">${lesson.subject || 'Financial Literacy'}</div></div>
             <div class="field"><div class="field-label">Date</div><div class="field-value">${today}</div></div>
           </div>
@@ -478,8 +477,7 @@ function PrintableLessonPlan({
           </div>
         </DialogHeader>
         <div className="space-y-6 py-4">
-          <div className="grid grid-cols-3 gap-4">
-            <div className="bg-gray-50 p-3 rounded-lg"><Label className="text-xs font-bold uppercase text-gray-500">Grade</Label><div className="text-sm font-medium">{lesson.grade || 'Year 3-6 (Ages 7-12)'}</div></div>
+          <div className="grid grid-cols-2 gap-4">
             <div className="bg-gray-50 p-3 rounded-lg"><Label className="text-xs font-bold uppercase text-gray-500">Subject</Label><div className="text-sm font-medium">{lesson.subject || 'Financial Literacy'}</div></div>
             <div className="bg-gray-50 p-3 rounded-lg"><Label className="text-xs font-bold uppercase text-gray-500">Date</Label><div className="text-sm font-medium">{new Date().toLocaleDateString('en-GB')}</div></div>
           </div>

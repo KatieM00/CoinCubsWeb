@@ -13,7 +13,6 @@ export const curriculumModules: CurriculumModule[] = [
     ],
     mondayLesson: {
       title: "What Happens When We All Get More Money?",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / Maths",
       lessonFocus: "Students explore what happens when the entire community receives additional funds, introducing the concept of inflation and its effects on purchasing power.",
       materials: [
@@ -43,7 +42,6 @@ export const curriculumModules: CurriculumModule[] = [
     },
     fridayLesson: {
       title: "Why Did Prices Change?",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / Maths",
       lessonFocus: "Students discover how increased money supply affects prices when resources are limited, understanding the concept of community inflation.",
       materials: [
@@ -85,7 +83,6 @@ export const curriculumModules: CurriculumModule[] = [
     ],
     mondayLesson: {
       title: "Making Smart Choices Together",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / Maths",
       lessonFocus: "Students apply their understanding of inflation to develop strategies for managing their class fund effectively when prices change.",
       materials: [
@@ -115,7 +112,6 @@ export const curriculumModules: CurriculumModule[] = [
     },
     fridayLesson: {
       title: "Our Class Decision",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / Maths",
       lessonFocus: "Students make an informed group decision about their class goal, applying lessons learned about inflation and resource management.",
       materials: [
@@ -157,7 +153,6 @@ export const curriculumModules: CurriculumModule[] = [
     ],
     mondayLesson: {
       title: "Our Class Gets to Decide Together",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / PSHE",
       lessonFocus: "Students learn about democratic voting and equal participation, preparing for a class-wide financial decision.",
       materials: [
@@ -187,7 +182,6 @@ export const curriculumModules: CurriculumModule[] = [
     },
     fridayLesson: {
       title: "Time to Vote!",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / PSHE",
       lessonFocus: "Students participate in a democratic vote, experiencing the voting process and accepting the group decision.",
       materials: [
@@ -230,7 +224,6 @@ export const curriculumModules: CurriculumModule[] = [
     ],
     mondayLesson: {
       title: "Living with Our Choice",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / PSHE",
       lessonFocus: "Students reflect on the democratic process and learn about accepting and supporting group decisions.",
       materials: [
@@ -260,7 +253,6 @@ export const curriculumModules: CurriculumModule[] = [
     },
     fridayLesson: {
       title: "Celebrating Our Democratic Choice",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / PSHE",
       lessonFocus: "Students enjoy the result of their democratic decision and reflect on the entire decision-making process.",
       materials: [
@@ -302,7 +294,6 @@ export const curriculumModules: CurriculumModule[] = [
     ],
     mondayLesson: {
       title: "Income and Expenses",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / Maths",
       lessonFocus: "Students learn about regular income and expenses by exploring the class bank, understanding that communities have ongoing costs that must be balanced against income.",
       materials: [
@@ -333,7 +324,6 @@ export const curriculumModules: CurriculumModule[] = [
     },
     fridayLesson: {
       title: "Balancing the Budget",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / Maths",
       lessonFocus: "Students compare total income versus total expenses and make decisions about managing the class budget.",
       materials: [
@@ -376,7 +366,6 @@ export const curriculumModules: CurriculumModule[] = [
     ],
     mondayLesson: {
       title: "One Marshmallow Now or Two Later?",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / PSHE",
       lessonFocus: "Students explore the concept of delayed gratification through the famous marshmallow experiment and apply it to their class fund decisions.",
       materials: [
@@ -406,7 +395,6 @@ export const curriculumModules: CurriculumModule[] = [
     },
     fridayLesson: {
       title: "Should We Save or Spend?",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / PSHE",
       lessonFocus: "Students make a collective decision about saving versus spending, putting delayed gratification principles into practice.",
       materials: [
@@ -448,7 +436,6 @@ export const curriculumModules: CurriculumModule[] = [
     ],
     mondayLesson: {
       title: "The Waiting Game",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / PSHE",
       lessonFocus: "Students practise patience and track progress as they work toward their saved goal, learning coping strategies for delayed gratification.",
       materials: [
@@ -478,7 +465,6 @@ export const curriculumModules: CurriculumModule[] = [
     },
     fridayLesson: {
       title: "Almost There!",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / PSHE",
       lessonFocus: "Students experience the excitement of approaching their goal and reflect on their journey of delayed gratification.",
       materials: [
@@ -520,7 +506,6 @@ export const curriculumModules: CurriculumModule[] = [
     ],
     mondayLesson: {
       title: "What If We Worked Together?",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / PSHE",
       lessonFocus: "Students explore the benefits of collaboration over competition by considering pooling resources with another class.",
       materials: [
@@ -550,7 +535,6 @@ export const curriculumModules: CurriculumModule[] = [
     },
     fridayLesson: {
       title: "Should We Collaborate?",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / PSHE",
       lessonFocus: "Students vote on whether to collaborate with another class, learning about partnership decisions and shared goals.",
       materials: [
@@ -592,7 +576,6 @@ export const curriculumModules: CurriculumModule[] = [
     ],
     mondayLesson: {
       title: "Working Together Toward Our Big Goal",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / PSHE",
       lessonFocus: "Students experience the benefits of collaboration as they track combined progress and plan a joint celebration.",
       materials: [
@@ -622,7 +605,6 @@ export const curriculumModules: CurriculumModule[] = [
     },
     fridayLesson: {
       title: "Celebrating Together!",
-      grade: "Year 3-6 (Ages 7-12)",
       subject: "Financial Literacy / PSHE",
       lessonFocus: "Students celebrate their collaborative achievement and reflect on all the financial literacy lessons learned throughout the curriculum.",
       materials: [

@@ -830,7 +830,7 @@ export default function ParentPortalPage() {
                           <div className="flex items-center justify-between">
                             <div>
                               <p className="font-semibold">Emma Johnson</p>
-                              <p className="text-sm text-muted-foreground">Grade 4 - Mrs. Smith's Class</p>
+                              <p className="text-sm text-muted-foreground">Mrs. Smith's Class</p>
                             </div>
                             <div className="flex gap-2">
                               <Button variant="ghost" size="sm">
@@ -845,7 +845,7 @@ export default function ParentPortalPage() {
                           <div className="flex items-center justify-between">
                             <div>
                               <p className="font-semibold">Liam Johnson</p>
-                              <p className="text-sm text-muted-foreground">Grade 2 - Mr. Davis's Class</p>
+                              <p className="text-sm text-muted-foreground">Mr. Davis's Class</p>
                             </div>
                             <div className="flex gap-2">
                               <Button variant="ghost" size="sm">

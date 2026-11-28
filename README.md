@@ -8,7 +8,7 @@ CoinCubs is a classroom tool for UK primary schools. Pupils earn CubCoins for po
 
 ## Getting Started
 
-Sign-in is currently bypassed so the app is easy to explore. Opening the app shows a simple chooser:
+Sign-in is currently bypassed so the app is easy to explore. Opening the app shows a simple chooser, with a short "What is CoinCubs?" explainer alongside it (also available inside the app via the **About** button):
 
 - **Teacher** – the full teacher dashboard
 - **Parent** – the parent portal
@@ -56,7 +56,7 @@ You will also need `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (see `.env.e
 - A view designed for classroom projection, showing the class fund balance and goals
 
 **Lessons and curriculum**
-- A 12-week financial literacy programme with Monday and Friday lessons
+- A structured, week-by-week financial literacy programme with Monday and Friday lessons
 - Teacher scripts, discussion questions and lesson notes
 - Mark lessons as complete
 
@@ -137,7 +137,8 @@ CoinCubs introduces seven core ideas:
 CoinCubsWeb/
 ├── frontend/
 │   └── src/
-│       ├── components/      # UI components
+│       ├── assets/          # Logos, icons and bear illustrations
+│       ├── components/      # UI components (including the About panel)
 │       ├── contexts/        # React contexts (demo mode and demo data)
 │       ├── hooks/           # Custom hooks (auth, queries)
 │       ├── lib/             # Supabase client, auth config, utilities

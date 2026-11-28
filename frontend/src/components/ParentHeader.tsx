@@ -4,6 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import LogoLongCl from '@/assets/LogoLongCl.png';
+import AboutSheet from './AboutSheet';
 
 export default function ParentHeader() {
   const { logout, profile } = useAuth();
@@ -46,6 +47,7 @@ export default function ParentHeader() {
                   <p className="text-xs text-[#5D4037]">Parent</p>
                 </div>
               )}
+              <AboutSheet />
               <Button onClick={handleLogout} variant="outline" size="sm" className="gap-2 h-11 md:h-10 lg:h-9 border-orange-500 text-orange-600 hover:bg-gradient-to-r hover:from-amber-500 hover:to-orange-500 hover:text-white hover:border-transparent">
                 🚪
                 <span className="hidden sm:inline">{isDemoMode ? 'Exit Demo' : 'Logout'}</span>

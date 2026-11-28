@@ -12,6 +12,7 @@ import DisplayIcon from '@/assets/Display.png';
 import BookIcon from '@/assets/Book.png';
 import CogSettingsIcon from '@/assets/CogSettings.png';
 import CubCoinIcon from '@/assets/CubCoin.png';
+import AboutSheet from './AboutSheet';
 
 export default function Header() {
   const { logout, profile } = useAuth();
@@ -115,6 +116,8 @@ export default function Header() {
 
           {/* Right Side */}
           <div className="flex items-center gap-2 md:gap-4">
+            <AboutSheet />
+
             {/* Logout/Exit Demo Button */}
             <Button
               onClick={() => {

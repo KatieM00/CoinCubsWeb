@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { buildLessonPlanHtml } from '@/lib/lessonPlanHtml';
 import { useState, useEffect } from 'react';
 import { useIsCallerAdmin, useGetCurriculumModules, useGetCurrentWeek, useInitializeCurriculum, useStartMondayLesson, useStartFridayLesson, useSkipToWeek, useRestartCurriculum, useGetLessonCompletions, useUpdateLessonNotes } from '../hooks/useQueries';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -367,7 +368,7 @@ export default function LessonsPage() {
   );
 }
 
-// Printable Lesson Plan Modal Component
+// Lesson plan dialog: full structured plan with print option
 function PrintableLessonPlan({
   lesson,
   module,
@@ -387,130 +388,168 @@ function PrintableLessonPlan({
       toast.error('Please allow pop-ups to print lesson plan');
       return;
     }
-
-    const today = new Date().toLocaleDateString('en-GB', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric'
-    });
-
-    const html = `
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <title>Lesson Plan - ${lesson.title}</title>
-          <style>
-            @page { margin: 2cm; }
-            body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; color: #333; line-height: 1.6; }
-            .lesson-header { text-align: center; border-bottom: 3px solid #7C3AED; padding-bottom: 20px; margin-bottom: 20px; }
-            .lesson-header h1 { font-size: 28px; font-weight: bold; margin: 0 0 10px 0; color: #7C3AED; }
-            .top-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
-            .second-row { display: grid; grid-template-columns: 2fr 1fr; gap: 15px; margin-bottom: 20px; }
-            .field { background: #f5f5f5; padding: 10px; border-radius: 6px; border: 1px solid #ddd; }
-            .field-label { font-weight: bold; font-size: 12px; color: #666; text-transform: uppercase; margin-bottom: 4px; }
-            .field-value { font-size: 14px; }
-            .section { margin-bottom: 20px; }
-            .section-title { font-weight: bold; font-size: 16px; color: #7C3AED; border-bottom: 2px solid #7C3AED; padding-bottom: 5px; margin-bottom: 10px; }
-            .section-content { background: #fafafa; padding: 15px; border-radius: 6px; border: 1px solid #e0e0e0; }
-            .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-            ul { margin: 0; padding-left: 20px; }
-            li { margin-bottom: 5px; }
-            .structure-content { white-space: pre-line; }
-            @media print { body { margin: 0; padding: 0; } .no-print { display: none !important; } }
-          </style>
-        </head>
-        <body>
-          <div class="lesson-header">
-            <h1>LESSON PLAN</h1>
-            <div style="font-size: 14px; color: #666;">Week ${module.weekNumber} - ${dayType.charAt(0).toUpperCase() + dayType.slice(1)} Lesson</div>
-          </div>
-          <div class="top-row">
-            <div class="field"><div class="field-label">Subject</div><div class="field-value">${lesson.subject || 'Financial Literacy'}</div></div>
-            <div class="field"><div class="field-label">Date</div><div class="field-value">${today}</div></div>
-          </div>
-          <div class="second-row">
-            <div class="field"><div class="field-label">Topic</div><div class="field-value">${lesson.title}</div></div>
-            <div class="field"><div class="field-label">Lesson #</div><div class="field-value">${lessonNumber}</div></div>
-          </div>
-          <div class="section">
-            <div class="section-title">Lesson Focus and Goals</div>
-            <div class="section-content">${lesson.lessonFocus || lesson.teacherScript}</div>
-          </div>
-          <div class="two-column">
-            <div class="section">
-              <div class="section-title">Materials Needed</div>
-              <div class="section-content"><ul>${(lesson.materials || ['Class Display', 'Whiteboard', 'Discussion materials']).map((m: string) => `<li>${m}</li>`).join('')}</ul></div>
-            </div>
-            <div class="section">
-              <div class="section-title">Learning Objectives</div>
-              <div class="section-content"><ul>${(lesson.objectives || module.learningObjectives).map((obj: string) => `<li>${obj}</li>`).join('')}</ul></div>
-            </div>
-          </div>
-          <div class="section">
-            <div class="section-title">Structure/Activity</div>
-            <div class="section-content structure-content">${lesson.structure || `Teacher Script: ${lesson.teacherScript}\\n\\nDiscussion Questions:\\n${lesson.discussionQuestions.map((q: string, i: number) => `${i + 1}. ${q}`).join('\\n')}\\n\\nActivities:\\n${lesson.activities.map((a: { name: string; description: string }) => `- ${a.name}: ${a.description}`).join('\\n')}`}</div>
-          </div>
-          <div class="section">
-            <div class="section-title">Assessment</div>
-            <div class="section-content">${lesson.assessment || `Observe student participation in discussions. Check understanding through responses to questions.`}</div>
-          </div>
-        </body>
-      </html>
-    `;
-
-    printWindow.document.write(html);
+    printWindow.document.write(buildLessonPlanHtml(lesson, module, dayType, lessonNumber));
     printWindow.document.close();
     printWindow.onload = () => setTimeout(() => printWindow.print(), 250);
     toast.success('Opening print dialog...');
   };
 
+  const Heading = ({ children }: { children: React.ReactNode }) => (
+    <h3 className="text-base font-bold text-[#3E2723] border-b-2 border-[#DDB76F] pb-1 mb-3">{children}</h3>
+  );
+  const Bullets = ({ items }: { items?: string[] }) => (
+    <ul className="list-disc list-inside space-y-1">{(items ?? []).map((t, i) => (<li key={i}>{t}</li>))}</ul>
+  );
+
+  const day = dayType === 'monday' ? 'Monday' : 'Friday';
+
   return (
     <Dialog open={true} onOpenChange={onClose}>
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-4">
             <div>
-              <DialogTitle className="text-2xl">Lesson Plan</DialogTitle>
-              <DialogDescription>Week {module.weekNumber} - {dayType.charAt(0).toUpperCase() + dayType.slice(1)} Lesson</DialogDescription>
+              <DialogTitle className="text-2xl">{lesson.emoji} {lesson.title}</DialogTitle>
+              <DialogDescription>
+                Week {module.weekNumber}: {module.moduleName} · {day} · {lesson.durationMinutes ?? 30} minutes
+              </DialogDescription>
             </div>
-            <Button onClick={handlePrint} className="gap-2">🖨️ Print Lesson Plan</Button>
+            <Button onClick={handlePrint} className="gap-2 shrink-0">🖨️ Print</Button>
           </div>
         </DialogHeader>
-        <div className="space-y-6 py-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="bg-gray-50 p-3 rounded-lg"><Label className="text-xs font-bold uppercase text-gray-500">Subject</Label><div className="text-sm font-medium">{lesson.subject || 'Financial Literacy'}</div></div>
-            <div className="bg-gray-50 p-3 rounded-lg"><Label className="text-xs font-bold uppercase text-gray-500">Date</Label><div className="text-sm font-medium">{new Date().toLocaleDateString('en-GB')}</div></div>
-          </div>
-          <div className="grid grid-cols-3 gap-4">
-            <div className="col-span-2 bg-gray-50 p-3 rounded-lg"><Label className="text-xs font-bold uppercase text-gray-500">Topic</Label><div className="text-sm font-medium">{lesson.title}</div></div>
-            <div className="bg-gray-50 p-3 rounded-lg"><Label className="text-xs font-bold uppercase text-gray-500">Lesson #</Label><div className="text-sm font-medium">{lessonNumber}</div></div>
-          </div>
-          <div>
-            <h3 className="text-base font-bold text-[#3E2723] border-b-2 border-[#DDB76F] pb-1 mb-3">Lesson Focus and Goals</h3>
-            <div className="bg-[#FFF8E7] p-4 rounded-lg text-sm">{lesson.lessonFocus || lesson.teacherScript}</div>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <h3 className="text-base font-bold text-[#3E2723] border-b-2 border-[#DDB76F] pb-1 mb-3">Materials Needed</h3>
-              <div className="bg-[#E8C391]/20 p-4 rounded-lg text-sm">
-                <ul className="list-disc list-inside space-y-1">{(lesson.materials || ['Class Display', 'Whiteboard', 'Discussion materials']).map((m: string, i: number) => (<li key={i}>{m}</li>))}</ul>
-              </div>
+
+        <div className="space-y-6 py-4 text-sm">
+          {lesson.bigQuestion && (
+            <div className="bg-[#FFF8E7] border border-[#DDB76F] rounded-lg p-4 font-semibold text-base">
+              Big question: {lesson.bigQuestion}
             </div>
-            <div>
-              <h3 className="text-base font-bold text-[#3E2723] border-b-2 border-[#DDB76F] pb-1 mb-3">Learning Objectives</h3>
-              <div className="bg-green-50 p-4 rounded-lg text-sm">
-                <ul className="list-disc list-inside space-y-1">{(lesson.objectives || module.learningObjectives).map((obj: string, i: number) => (<li key={i}>{obj}</li>))}</ul>
-              </div>
+          )}
+
+          <div>
+            <Heading>Lesson focus</Heading>
+            <p>{lesson.lessonFocus || lesson.teacherScript}</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="bg-green-50 p-4 rounded-lg">
+              <Heading>Learning objectives</Heading>
+              <Bullets items={lesson.objectives || module.learningObjectives} />
+            </div>
+            <div className="bg-[#E8C391]/20 p-4 rounded-lg">
+              <Heading>Materials</Heading>
+              <Bullets items={lesson.materials || ['Class Display', 'Whiteboard']} />
             </div>
           </div>
+
+          {lesson.priorLearning && (
+            <div><Heading>Prior learning</Heading><p>{lesson.priorLearning}</p></div>
+          )}
+
+          {lesson.keyVocabulary && (
+            <div>
+              <Heading>Key vocabulary</Heading>
+              <div className="grid sm:grid-cols-2 gap-2">
+                {lesson.keyVocabulary.map((v: any) => (
+                  <div key={v.word} className="bg-gray-50 rounded-lg p-2"><strong>{v.word}</strong>: {v.meaning}</div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div>
-            <h3 className="text-base font-bold text-[#3E2723] border-b-2 border-[#DDB76F] pb-1 mb-3">Structure/Activity</h3>
-            <div className="bg-amber-50 p-4 rounded-lg text-sm whitespace-pre-line">{lesson.structure || `Teacher Script: ${lesson.teacherScript}\n\nDiscussion Questions:\n${lesson.discussionQuestions.map((q: string, i: number) => `${i + 1}. ${q}`).join('\n')}\n\nActivities:\n${lesson.activities.map((a: { name: string; description: string }) => `- ${a.name}: ${a.description}`).join('\n')}`}</div>
+            <Heading>Teacher opener</Heading>
+            <p className="italic">“{lesson.teacherScript}”</p>
           </div>
+
+          {lesson.stages ? (
+            <div>
+              <Heading>Lesson structure ({lesson.durationMinutes ?? 30} minutes)</Heading>
+              <div className="space-y-3">
+                {lesson.stages.map((st: any, i: number) => (
+                  <div key={i} className="border border-[#DDB76F]/60 rounded-lg overflow-hidden">
+                    <div className="bg-[#FFF8E7] px-3 py-2 font-bold flex justify-between">
+                      <span>{i + 1}. {st.name}</span>
+                      <span className="text-[#C9831D]">{st.minutes} mins</span>
+                    </div>
+                    <div className="p-3 space-y-2">
+                      <p><strong>Teacher:</strong> {st.teacherDoes}</p>
+                      <p><strong>Pupils:</strong> {st.pupilsDo}</p>
+                      {st.inCoinCubs && (
+                        <p className="bg-green-50 rounded p-2"><strong>In CoinCubs:</strong> {st.inCoinCubs}</p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div>
+              <Heading>Structure/Activity</Heading>
+              <div className="whitespace-pre-line">{lesson.structure}</div>
+            </div>
+          )}
+
+          {lesson.keyQuestions && (
+            <div>
+              <Heading>Key questions and model answers</Heading>
+              <ul className="space-y-2">
+                {lesson.keyQuestions.map((q: any, i: number) => (
+                  <li key={i}><strong>{q.question}</strong><br /><span className="text-gray-600">{q.modelAnswer}</span></li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {lesson.misconceptions && (
+            <div><Heading>Common misconceptions</Heading><Bullets items={lesson.misconceptions} /></div>
+          )}
+
+          {lesson.differentiation && (
+            <div>
+              <Heading>Differentiation</Heading>
+              <div className="grid md:grid-cols-3 gap-3">
+                <div className="bg-blue-50 rounded-lg p-3"><strong>Support</strong><p>{lesson.differentiation.support}</p></div>
+                <div className="bg-green-50 rounded-lg p-3"><strong>Core</strong><p>{lesson.differentiation.core}</p></div>
+                <div className="bg-purple-50 rounded-lg p-3"><strong>Challenge</strong><p>{lesson.differentiation.challenge}</p></div>
+              </div>
+            </div>
+          )}
+
           <div>
-            <h3 className="text-base font-bold text-[#3E2723] border-b-2 border-[#DDB76F] pb-1 mb-3">Assessment</h3>
-            <div className="bg-orange-50 p-4 rounded-lg text-sm">{lesson.assessment || `Observe student participation in discussions. Check understanding through responses to questions.`}</div>
+            <Heading>Assessment</Heading>
+            {lesson.checks ? (
+              <>
+                <Bullets items={lesson.checks.lookFors} />
+                <p className="mt-2"><strong>Exit question:</strong> {lesson.checks.exitQuestion}</p>
+              </>
+            ) : (
+              <p>{lesson.assessment}</p>
+            )}
           </div>
+
+          {lesson.sensitivityNote && (
+            <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
+              <strong>Be sensitive to:</strong> {lesson.sensitivityNote}
+            </div>
+          )}
+
+          {lesson.homeLink && (
+            <div><Heading>Home link (optional)</Heading><p>{lesson.homeLink}</p></div>
+          )}
+
+          {lesson.links && (
+            <div>
+              <Heading>Curriculum links (indicative)</Heading>
+              <Bullets items={[
+                ...lesson.links.moneyFramework.map((l: string) => `Financial education framework: ${l}`),
+                ...lesson.links.pshe.map((l: string) => `PSHE: ${l}`),
+                ...lesson.links.maths.map((l: string) => `Maths: ${l}`),
+              ]} />
+              <p className="text-xs text-gray-500 mt-2">
+                These links are indicative. Please check them against your own school's scheme of work.
+              </p>
+            </div>
+          )}
         </div>
         <DialogFooter><Button variant="outline" onClick={onClose}>Close</Button></DialogFooter>
       </DialogContent>
@@ -647,7 +686,7 @@ function LessonCard({
               </div>
             </div>
             <CardDescription className="text-sm">
-              20 min/week (10 min Monday + 10 min Friday)
+              60 min/week (30 min Monday + 30 min Friday)
             </CardDescription>
           </div>
         </div>

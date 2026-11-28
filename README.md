@@ -56,7 +56,11 @@ You will also need `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (see `.env.e
 - A view designed for classroom projection, showing the class fund balance and goals
 
 **Lessons and curriculum**
-- A structured, week-by-week financial literacy programme with Monday and Friday lessons
+- An 8-week financial literacy programme with 16 structured 30-minute lesson plans (a Monday and a Friday lesson each week)
+- Weeks cover earning, needs and wants, saving and goals, tax and shared responsibility, budgeting, interest and borrowing, staying smart and safe, and sharing
+- Every plan has a big question, objectives, key vocabulary, a timed four-stage structure, key questions with model answers, common misconceptions, support/core/challenge differentiation, assessment, a sensitivity note and indicative PSHE and Maths links
+- Plans can be viewed or printed, and presented step by step on the Class Display
+- Plans use only features the app really has; interest and borrowing are teacher-led simulations
 - Teacher scripts, discussion questions and lesson notes
 - Mark lessons as complete
 

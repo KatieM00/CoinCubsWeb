@@ -572,7 +572,8 @@ export const useStartMondayLesson = () => {
         discussionQuestions: module.mondayLesson.discussionQuestions,
         activities: module.mondayLesson.activities,
         learningObjectives: module.learningObjectives,
-        votingOptions: [], // Monday lessons don't have voting options
+        votingOptions: [],
+        lesson: module.mondayLesson,
       };
     },
     onSuccess: (lessonData) => {
@@ -611,7 +612,8 @@ export const useStartFridayLesson = () => {
         discussionQuestions: module.fridayLesson.discussionQuestions,
         activities: module.fridayLesson.activities,
         learningObjectives: module.learningObjectives,
-        votingOptions: [], // Will be populated separately for voting lessons
+        votingOptions: [],
+        lesson: module.fridayLesson,
       };
     },
     onSuccess: (lessonData) => {
